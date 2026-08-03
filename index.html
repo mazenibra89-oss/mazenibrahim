@@ -6,6 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mazen Ibrahim — Fullstack Web Developer & Data Scientist</title>
 
+  <!-- Favicon / Tab Icon -->
+  <link rel="icon" type="image/jpeg" href="ezgif-frame-241.jpg">
+  <link rel="shortcut icon" type="image/jpeg" href="ezgif-frame-241.jpg">
+  <link rel="apple-touch-icon" href="ezgif-frame-241.jpg">
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1116,6 +1121,36 @@
   </footer>
 
   <script>
+    // Generate center-cropped square favicon from ezgif-frame-241.jpg (prevents stretching/gepeng)
+    (function createCenterCroppedFavicon() {
+      const favImg = new Image();
+      favImg.src = 'ezgif-frame-241.jpg';
+      favImg.onload = () => {
+        const size = 64;
+        const cvs = document.createElement('canvas');
+        cvs.width = size;
+        cvs.height = size;
+        const c = cvs.getContext('2d');
+
+        const w = favImg.naturalWidth || favImg.width;
+        const h = favImg.naturalHeight || favImg.height;
+
+        const scale = Math.max(size / w, size / h);
+        const sw = size / scale;
+        const sh = size / scale;
+        const sx = (w - sw) / 2;
+        const sy = (h - sh) / 2;
+
+        c.drawImage(favImg, sx, sy, sw, sh, 0, 0, size, size);
+
+        const dataUrl = cvs.toDataURL('image/png');
+        document.querySelectorAll("link[rel*='icon']").forEach(link => {
+          link.type = 'image/png';
+          link.href = dataUrl;
+        });
+      };
+    })();
+
     const frameSequence = [];
     for (let i = 1; i <= 239; i++) frameSequence.push(i);
     frameSequence.push(241); // Skip 240, go directly from 241 to 239
