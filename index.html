@@ -4,14 +4,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mazen Ibrahim — Fullstack Web Developer & Data Scientist</title>
+  <title>Mazen Ibrahim — Fullstack Web Developer & Data Science Enthusiast</title>
+  <meta name="description"
+    content="Mazen Ibrahim is a fullstack web developer and Information Systems student at ITS Surabaya, building fast, data-driven web apps from POS systems to event platforms.">
+  <link rel="canonical" href="https://mazenibrahim.site/">
+  <meta name="theme-color" content="#080808">
+
+  <!-- Open Graph / Twitter: crawlers do not run JS, so these stay in the HTML -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mazen Ibrahim">
+  <meta property="og:title" content="Mazen Ibrahim — Fullstack Web Developer">
+  <meta property="og:description"
+    content="Fast, data-driven web apps by an Information Systems student at ITS Surabaya. Open for freelance & internship.">
+  <meta property="og:url" content="https://mazenibrahim.site/">
+  <!-- TODO(mazen): create a 1200x630 share image at assets/og-image.png (the path below already points to it) -->
+  <meta property="og:image" content="https://mazenibrahim.site/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mazen Ibrahim, Fullstack Web Developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mazen Ibrahim — Fullstack Web Developer">
+  <meta name="twitter:description"
+    content="Fast, data-driven web apps by an Information Systems student at ITS Surabaya.">
+  <meta name="twitter:image" content="https://mazenibrahim.site/assets/og-image.png">
 
   <!-- Favicon / Tab Icon -->
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="shortcut icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
 
-  <!-- HD background poster: fetched first, before the scroll frames -->
+  <!-- HD background poster: each screen shape fetches only its own poster, before the scroll frames -->
   <link rel="preload" as="image" href="assets/bg/poster-desktop.webp" media="(orientation: landscape)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/bg/poster-mobile.webp" media="(orientation: portrait)" fetchpriority="high">
 
@@ -19,1228 +40,150 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap"
     rel="stylesheet">
 
-  <style>
-    :root {
-      --bg-color: #080808;
-      --accent-red: #ff2a3b;
-      --accent-red-hover: #e50914;
-      --accent-teal: #0d9488;
-      --text-white: #ffffff;
-      --text-muted: rgba(255, 255, 255, 0.7);
-      --text-dim: rgba(255, 255, 255, 0.45);
-      --card-bg: rgba(14, 14, 16, 0.75);
-      --card-border: rgba(255, 255, 255, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      background-color: var(--bg-color);
-      color: var(--text-white);
-      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      width: 100%;
-      min-height: 100vh;
-      overflow-x: hidden;
-      background: transparent;
-    }
-
-    /* Scroll-driven background: an HD poster on top of a canvas frame sequence.
-       Both share the same framing, so the poster fades into the sequence seamlessly. */
-    .scroll-background {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;
-      height: 100lvh;
-      z-index: 1;
-      pointer-events: none;
-      background: var(--bg-color);
-      overflow: hidden;
-    }
-
-    .scroll-background canvas,
-    .scroll-background img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .scroll-background img {
-      transition: opacity 0.35s ease;
-      will-change: opacity;
-    }
-
-    .scroll-background.ready.scrolled img {
-      opacity: 0;
-    }
-
-    /* Main Container & Layout */
-    main.portfolio-wrapper {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header Navigation */
-    header.site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 100;
-      padding: 24px 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(8, 8, 8, 0.75);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .brand-title {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--text-white);
-    }
-
-    .brand-title span {
-      color: var(--text-dim);
-      font-weight: 400;
-      margin-left: 8px;
-    }
-
-    .status-badge {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-white);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .status-badge .dot {
-      width: 8px;
-      height: 8px;
-      background-color: var(--accent-red);
-      border-radius: 50%;
-      box-shadow: 0 0 10px var(--accent-red);
-    }
-
-    /* Hero Section (Desktop Pushed Down perfectly to highlight photo) */
-    section.hero-section {
-      min-height: 110vh;
-      padding-top: 38vh;
-      /* Slightly raised for perfect desktop positioning */
-      padding-bottom: 80px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
-      align-items: center;
-      margin-top: 20px;
-    }
-
-    .hero-main-content {
-      display: flex;
-      flex-direction: column;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 0, 0, 0.9);
-    }
-
-    .script-text {
-      font-family: 'Caveat', cursive;
-      font-size: clamp(32px, 4vw, 44px);
-      color: var(--text-white);
-      margin-bottom: 8px;
-    }
-
-    .main-name {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(56px, 7vw, 100px);
-      font-weight: 800;
-      line-height: 0.95;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-      color: var(--text-white);
-    }
-
-    .sub-title {
-      font-size: clamp(14px, 1.8vw, 18px);
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent-red);
-      margin-bottom: 24px;
-      line-height: 1.4;
-    }
-
-    .bio-desc {
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--text-white);
-      max-width: 540px;
-      margin-bottom: 32px;
-      background: rgba(8, 8, 12, 0.65);
-      padding: 20px 24px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .location-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-white);
-      background: rgba(8, 8, 12, 0.65);
-      padding: 10px 18px;
-      border-radius: 30px;
-      border: 1px solid var(--card-border);
-      width: fit-content;
-    }
-
-    .hero-right-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 32px;
-    }
-
-    .stats-container {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      background: rgba(8, 8, 12, 0.65);
-      padding: 28px 32px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      min-width: 260px;
-    }
-
-    .stat-item {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      text-align: right;
-      justify-content: flex-end;
-    }
-
-    .stat-number {
-      font-family: 'Syne', sans-serif;
-      font-size: 44px;
-      font-weight: 800;
-      color: var(--accent-red);
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      line-height: 1.3;
-      max-width: 120px;
-    }
-
-    /* Section Common Styles */
-    section.portfolio-section {
-      padding: 120px 0;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 16px;
-      margin-bottom: 48px;
-    }
-
-    .section-title {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--text-white);
-    }
-
-    .section-subtitle {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .section-link {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.3s ease;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-link:hover {
-      color: var(--accent-red);
-    }
-
-    /* Selected Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
-    }
-
-    .project-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      overflow: hidden;
-      transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .project-card:hover {
-      transform: translateY(-8px);
-      border-color: rgba(255, 42, 59, 0.5);
-      box-shadow: 0 20px 40px rgba(255, 42, 59, 0.2);
-    }
-
-    .project-content-inner {
-      padding: 32px;
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .project-tag {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 4px 10px;
-      border-radius: 20px;
-      color: var(--text-muted);
-    }
-
-    .project-title {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--text-white);
-      margin-bottom: 12px;
-    }
-
-    .project-desc {
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    .project-footer {
-      padding: 20px 32px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(0, 0, 0, 0.2);
-    }
-
-    .project-btn-text {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent-red);
-    }
-
-    .project-arrow {
-      font-size: 18px;
-      color: var(--accent-red);
-      transition: transform 0.3s ease;
-    }
-
-    .project-card:hover .project-arrow {
-      transform: translateX(6px);
-    }
-
-    /* Skills, Process & Quote Grid */
-    .skills-process-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 0.9fr;
-      gap: 36px;
-    }
-
-    .skills-process-grid .grid-col {
-      background: rgba(8, 8, 12, 0.7);
-      padding: 32px 28px;
-      border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .col-title {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--text-white);
-      margin-bottom: 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-bottom: 12px;
-    }
-
-    /* Technical Arsenal Skill Bars */
-    .skill-bar-item {
-      margin-bottom: 18px;
-    }
-
-    .skill-bar-info {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      margin-bottom: 6px;
-    }
-
-    .skill-bar-name {
-      color: var(--text-white);
-    }
-
-    .skill-bar-percent {
-      color: var(--accent-red);
-    }
-
-    .skill-bar-track {
-      width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .skill-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent-red) 0%, #ff6b78 100%);
-      border-radius: 4px;
-    }
-
-    /* Education & Journey Steps */
-    .timeline-item {
-      margin-bottom: 24px;
-      position: relative;
-      padding-left: 20px;
-      border-left: 2px solid rgba(255, 42, 59, 0.4);
-    }
-
-    .timeline-year {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--accent-red);
-      letter-spacing: 0.1em;
-      margin-bottom: 4px;
-    }
-
-    .timeline-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-white);
-      margin-bottom: 4px;
-    }
-
-    .timeline-desc {
-      font-size: 12px;
-      line-height: 1.5;
-      color: var(--text-muted);
-    }
-
-    /* Red Quote Box */
-    .quote-box {
-      background: linear-gradient(145deg, rgba(160, 15, 28, 0.85) 0%, rgba(60, 6, 12, 0.9) 100%);
-      border: 1px solid rgba(255, 42, 59, 0.4);
-      border-radius: 20px;
-      padding: 36px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .quote-icon {
-      font-size: 60px;
-      color: var(--accent-red);
-      opacity: 0.5;
-      line-height: 1;
-      margin-bottom: -10px;
-    }
-
-    .quote-text {
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 1.5;
-      color: var(--text-white);
-      margin-bottom: 24px;
-    }
-
-    .quote-signature {
-      font-family: 'Caveat', cursive;
-      font-size: 36px;
-      color: var(--text-white);
-      margin-bottom: 8px;
-    }
-
-    .quote-footer {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.7);
-    }
-
-    /* Contact Section */
-    section.contact-section {
-      padding-top: 120px;
-      padding-bottom: 140px;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 60px;
-      align-items: center;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 56px;
-    }
-
-    .contact-info-col h2 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(36px, 4.5vw, 56px);
-      font-weight: 800;
-      line-height: 1.05;
-      text-transform: uppercase;
-      letter-spacing: -0.01em;
-      margin-bottom: 16px;
-    }
-
-    .contact-info-col p.contact-desc {
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--text-muted);
-      margin-bottom: 36px;
-    }
-
-    .contact-links-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-bottom: 36px;
-    }
-
-    .contact-link-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 14px;
-      color: var(--text-white);
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    .contact-link-item:hover {
-      color: var(--accent-red);
-    }
-
-    .contact-link-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--card-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      color: var(--accent-red);
-    }
-
-    .contact-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-white);
-      background: var(--accent-red);
-      padding: 14px 28px;
-      border-radius: 40px;
-      text-decoration: none;
-      transition: background 0.3s ease, transform 0.3s ease;
-    }
-
-    .contact-cta-btn:hover {
-      background: var(--accent-red-hover);
-      transform: translateY(-2px);
-    }
-
-    /* Footer */
-    footer.site-footer {
-      text-align: center;
-      padding: 40px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 12px;
-      color: var(--text-dim);
-      position: relative;
-      z-index: 10;
-    }
-
-    /* Mobile Optimization: Push Hero Content Down on Mobile to Highlight Photo First */
-    @media (max-width: 768px) {
-      header.site-header {
-        padding: 14px 18px;
-        flex-direction: row;
-        align-items: center;
-      }
-
-      .brand-title {
-        font-size: 11px;
-        letter-spacing: 0.12em;
-      }
-
-      .brand-title span {
-        display: block;
-        font-size: 10px;
-        margin-left: 0;
-        margin-top: 2px;
-        color: var(--text-muted);
-      }
-
-      .status-badge {
-        font-size: 10px;
-        letter-spacing: 0.1em;
-        white-space: nowrap;
-        background: rgba(255, 255, 255, 0.08);
-        padding: 6px 12px;
-        border-radius: 20px;
-        border: 1px solid var(--card-border);
-      }
-
-      /* Push hero text down on mobile so user's posture photo is highlighted first */
-      section.hero-section {
-        padding-top: 65vh;
-        padding-bottom: 60px;
-        min-height: auto;
-      }
-
-      .main-name {
-        font-size: clamp(38px, 12vw, 68px);
-        margin-bottom: 12px;
-      }
-
-      .sub-title {
-        font-size: 15px;
-        line-height: 1.45;
-        letter-spacing: 0.12em;
-        margin-bottom: 20px;
-      }
-
-      .bio-desc {
-        font-size: 14px;
-        line-height: 1.6;
-        margin-bottom: 24px;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-        margin-top: 20px;
-      }
-
-      .stats-container {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 16px 28px;
-        justify-content: flex-start;
-      }
-
-      .stat-item {
-        text-align: left;
-        justify-content: flex-start;
-      }
-
-      .stat-number {
-        font-size: 34px;
-      }
-
-      .stat-label {
-        font-size: 10px;
-      }
-
-      section.portfolio-section {
-        padding: 60px 0;
-      }
-
-      .section-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-        margin-bottom: 32px;
-      }
-
-      .projects-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .skills-process-grid {
-        grid-template-columns: 1fr;
-        gap: 36px;
-      }
-
-      .contact-grid {
-        grid-template-columns: 1fr;
-        padding: 32px 20px;
-        gap: 32px;
-      }
-
-      .contact-info-col h2 {
-        font-size: 32px;
-      }
-
-      .contact-link-item {
-        font-size: 13px;
-        word-break: break-all;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/site-config.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/scroll-background.js" defer></script>
 </head>
 
-<body>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="scroll-background" aria-hidden="true">
-    <canvas width="1600" height="900"></canvas>
+  <div class="scroll-background">
+    <canvas width="1600" height="900" aria-hidden="true"></canvas>
     <picture>
       <source media="(orientation: portrait)" srcset="assets/bg/poster-mobile.webp" width="1152" height="1440">
-      <img src="assets/bg/poster-desktop.webp" width="2560" height="1440" alt="" fetchpriority="high" decoding="async">
+      <img src="assets/bg/poster-desktop.webp" width="2560" height="1440"
+        alt="Portrait of Mazen Ibrahim in a blue ITS blazer against a dark studio background"
+        fetchpriority="high" decoding="async">
     </picture>
   </div>
 
-  <!-- Top Header Bar -->
-  <header class="site-header">
-    <div class="brand-title">
-      Mazen Ibrahim <span>/ Fullstack Web Developer & Data Scientist</span>
-    </div>
+  <!-- Sticky pill navigation -->
+  <header class="site-nav">
+    <nav class="nav-pill" aria-label="Main">
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="nav-menu-cta"><a class="btn btn-primary" href="#contact">Hire me</a></li>
+      </ul>
+      <a class="btn btn-primary nav-cta" href="#contact">Hire me</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </nav>
   </header>
 
-  <!-- Portfolio Wrapper -->
-  <main class="portfolio-wrapper">
+  <main class="page" id="main">
 
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="hero-grid">
-        <div class="hero-main-content">
-          <span class="script-text">Hello, I'm</span>
-          <h1 class="main-name">MAZEN<br>IBRAHIM</h1>
-          <div class="sub-title">
-            FULLSTACK WEB DEVELOPER &<br>DATA SCIENTIST
-          </div>
-          <p class="bio-desc">
-            I am a passionate Web Developer & Data Scientist with a strong focus on building highly interactive,
-            data-driven, and user-centric digital experiences. Bridging technical engineering and analytics with
-            beautiful frontend interfaces.
-          </p>
-          <div class="location-tag">
-            📍 SURABAYA, INDONESIA
-          </div>
-        </div>
-
-        <div class="hero-right-col">
-          <div class="stats-container">
-            <div class="stat-item">
-              <span class="stat-number">45+</span>
-              <span class="stat-label">Completed Projects</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">3+</span>
-              <span class="stat-label">Years Experience</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">28</span>
-              <span class="stat-label">Happy Clients</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Selected Projects Section -->
-    <section class="portfolio-section" id="projects">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Featured Projects</h2>
-          <p class="section-subtitle">Custom web applications & data analytics platforms built with modern tech stack.
-          </p>
-        </div>
-        <a href="#contact" class="section-link">WORK WITH ME ⟶</a>
-      </div>
-
-      <div class="projects-grid">
-        <!-- Project 1: POS System -->
-        <a href="https://ibra-pos.vercel.app/" target="_blank" class="project-card">
-          <div class="project-content-inner">
-            <div class="project-tags">
-              <span class="project-tag">React</span>
-              <span class="project-tag">Tailwind</span>
-              <span class="project-tag">Node.js</span>
-            </div>
-            <h3 class="project-title">POS System</h3>
-            <p class="project-desc">
-              A modern point-of-sale system with real-time transactions and an intuitive, clean interface.
-            </p>
-          </div>
-          <div class="project-footer">
-            <span class="project-btn-text">Live Demo</span>
-            <span class="project-arrow">↗</span>
-          </div>
-        </a>
-
-        <!-- Project 2: Booking System -->
-        <a href="https://arenabooking-theta.vercel.app/" target="_blank" class="project-card">
-          <div class="project-content-inner">
-            <div class="project-tags">
-              <span class="project-tag">React</span>
-              <span class="project-tag">D3.js</span>
-              <span class="project-tag">Chart.js</span>
-            </div>
-            <h3 class="project-title">Booking System</h3>
-            <p class="project-desc">
-              A streamlined booking system with real-time availability and a smooth, responsive interface.
-            </p>
-          </div>
-          <div class="project-footer">
-            <span class="project-btn-text">Live Demo</span>
-            <span class="project-arrow">↗</span>
-          </div>
-        </a>
-
-        <!-- Project 3: Lapor RT/RW -->
-        <a href="https://laporbos-psi.vercel.app/" target="_blank" class="project-card">
-          <div class="project-content-inner">
-            <div class="project-tags">
-              <span class="project-tag">HTML</span>
-              <span class="project-tag">CSS</span>
-              <span class="project-tag">JavaScript</span>
-            </div>
-            <h3 class="project-title">Lapor RT/RW</h3>
-            <p class="project-desc">
-              A smart community reporting platform with structured workflows and a user-friendly, modern UI.
-            </p>
-          </div>
-          <div class="project-footer">
-            <span class="project-btn-text">Live Demo</span>
-            <span class="project-arrow">↗</span>
-          </div>
-        </a>
-
-        <!-- Project 4: E - Commerce -->
-        <a href="https://ibracommerce.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card">
-          <div class="project-content-inner">
-            <div class="project-tags">
-              <span class="project-tag">React</span>
-              <span class="project-tag">Firebase</span>
-              <span class="project-tag">Mapbox</span>
-            </div>
-            <h3 class="project-title">E - Commerce</h3>
-            <p class="project-desc">
-              A modern e-commerce storefront with high performance and clean UI.
-            </p>
-          </div>
-          <div class="project-footer">
-            <span class="project-btn-text">Live Demo</span>
-            <span class="project-arrow">↗</span>
-          </div>
-        </a>
-
-        <!-- Project 5: TSF EVENT -->
-        <a href="https://tdcsummitfest.net" target="_blank" rel="noopener noreferrer" class="project-card">
-          <div class="project-content-inner">
-            <div class="project-tags">
-              <span class="project-tag">React</span>
-              <span class="project-tag">Tailwind</span>
-              <span class="project-tag">Event Platform</span>
-            </div>
-            <h3 class="project-title">TSF EVENT</h3>
-            <p class="project-desc">
-              A dynamic event management and summit festival platform featuring interactive schedules, ticketing integration, and seamless participant experience.
-            </p>
-          </div>
-          <div class="project-footer">
-            <span class="project-btn-text">Live Demo</span>
-            <span class="project-arrow">↗</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- Skills, Timeline & Philosophy Section -->
-    <section class="portfolio-section">
-      <div class="skills-process-grid">
-
-        <!-- Column 1: Technical Arsenal -->
-        <div class="grid-col">
-          <h3 class="col-title">Technical Arsenal</h3>
-
-          <div class="skill-bar-item">
-            <div class="skill-bar-info">
-              <span class="skill-bar-name">HTML / CSS / Tailwind</span>
-              <span class="skill-bar-percent">95%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" style="width: 95%;"></div>
-            </div>
-          </div>
-
-          <div class="skill-bar-item">
-            <div class="skill-bar-info">
-              <span class="skill-bar-name">JavaScript & React</span>
-              <span class="skill-bar-percent">90%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" style="width: 90%;"></div>
-            </div>
-          </div>
-
-          <div class="skill-bar-item">
-            <div class="skill-bar-info">
-              <span class="skill-bar-name">Python & Data Science</span>
-              <span class="skill-bar-percent">88%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" style="width: 88%;"></div>
-            </div>
-          </div>
-
-          <div class="skill-bar-item">
-            <div class="skill-bar-info">
-              <span class="skill-bar-name">TypeScript & Node.js</span>
-              <span class="skill-bar-percent">80%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" style="width: 80%;"></div>
-            </div>
-          </div>
-
-          <div class="skill-bar-item">
-            <div class="skill-bar-info">
-              <span class="skill-bar-name">Data Analytics & SQL</span>
-              <span class="skill-bar-percent">85%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" style="width: 85%;"></div>
-            </div>
-          </div>
-
-          <div class="skill-bar-item">
-            <div class="skill-bar-info">
-              <span class="skill-bar-name">UI/UX & Data Viz</span>
-              <span class="skill-bar-percent">85%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" style="width: 85%;"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Column 2: Journey & Timeline -->
-        <div class="grid-col">
-          <h3 class="col-title">My Journey</h3>
-
-          <div class="timeline-item">
-            <div class="timeline-year">2022</div>
-            <h4 class="timeline-title">Started the Journey</h4>
-            <p class="timeline-desc">Began learning HTML, CSS, and basic JavaScript principles.</p>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-year">2023</div>
-            <h4 class="timeline-title">First Freelance Project</h4>
-            <p class="timeline-desc">Built a custom landing page for a local coffee shop.</p>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-year">2024</div>
-            <h4 class="timeline-title">Mastering Web & Data Science</h4>
-            <p class="timeline-desc">Deep dived into the React ecosystem, data analytics, and built several SPA
-              projects.</p>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-year">2025</div>
-            <h4 class="timeline-title">Sepuluh Nopember Institute of Technology</h4>
-            <p class="timeline-desc">Accepted into the Bachelor of Information Systems study program.</p>
-          </div>
-        </div>
-
-        <!-- Column 3: Red Quote Card -->
-        <div class="quote-box">
-          <div class="quote-icon">“</div>
-          <p class="quote-text">
-            "My philosophy is simple: write clean code, combine data intelligence with user-centric design, and never
-            stop learning."
-          </p>
-          <div>
-            <div class="quote-signature">Mazen Ibrahim</div>
-            <div class="quote-footer">FULLSTACK WEB DEVELOPER & DATA SCIENTIST</div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact-section" id="contact">
-      <div class="contact-grid">
-        <div class="contact-info-col">
-          <h2>LET'S WORK<br>TOGETHER</h2>
-          <p class="contact-desc">
-            I'm always open to new web development & data science projects, collaborations, or even just a coffee chat.
-            Feel free to reach out anytime!
-          </p>
-
-          <div class="contact-links-list">
-            <a href="https://www.linkedin.com/in/muhammad-mazen-ibrahim-974751364" target="_blank" rel="noopener noreferrer" class="contact-link-item">
-              <span class="contact-link-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.75a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9Z"/>
-                </svg>
-              </span>
-              linkedin.com/in/muhammad-mazen-ibrahim-974751364
-            </a>
-            <a href="https://instagram.com/m.ibraa6" target="_blank" rel="noopener noreferrer" class="contact-link-item">
-              <span class="contact-link-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                </svg>
-              </span>
-              instagram.com/m.ibraa6
-            </a>
-          </div>
-
-          <a href="https://www.linkedin.com/in/muhammad-mazen-ibrahim-974751364" target="_blank" rel="noopener noreferrer" class="contact-cta-btn">
-            ⟶ GET IN TOUCH
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <h1 class="hero-name" id="hero-title">Mazen<br>Ibrahim</h1>
+        <p class="hero-role">Fullstack Web Developer <span class="amp">&amp;</span> Data Science enthusiast</p>
+        <p class="hero-intro">
+          I build fast, data-driven web apps, from POS systems to event platforms.
+          Information Systems student at ITS Surabaya.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#projects">Lihat Proyek <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost btn-lg" data-link="cv" href="/cv.pdf" download>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" /></svg>
+            Download CV
           </a>
         </div>
+        <div class="hero-social">
+          <ul class="social-list" data-social></ul>
+          <span class="social-caption" data-social-caption></span>
+        </div>
+        <dl class="hero-stats" data-stats></dl>
+      </div>
+      <a class="scroll-cue" href="#projects" aria-label="Scroll to projects">Scroll <span aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- Featured projects -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 class="section-title" id="projects-title">Featured Projects</h2>
+          <p class="section-lead">Real products, live today. Click to try them.</p>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter projects" data-filters></div>
+      </div>
+      <div class="project-grid" data-projects></div>
+      <p class="filter-empty" data-filter-empty hidden>No projects in this category yet.</p>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Toolkit</p>
+          <h2 class="section-title" id="skills-title">What I work with</h2>
+        </div>
+      </div>
+      <div class="skill-grid" data-skills></div>
+      <ul class="skill-legend" aria-label="Legend">
+        <li><span class="legend-swatch legend-daily" aria-hidden="true"></span>Used every day</li>
+        <li><span class="legend-swatch" aria-hidden="true"></span>Used in projects</li>
+      </ul>
+    </section>
+
+    <!-- Journey -->
+    <section class="section" id="journey" aria-labelledby="journey-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Journey</p>
+          <h2 class="section-title" id="journey-title">How I got here</h2>
+        </div>
+      </div>
+      <div class="journey-grid">
+        <ol class="timeline" data-journey></ol>
+        <figure class="quote-card" data-quote hidden>
+          <blockquote><p data-quote-text></p></blockquote>
+          <figcaption>Mazen Ibrahim</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-card">
+        <div class="contact-intro">
+          <p class="eyebrow">Contact</p>
+          <h2 class="contact-title" id="contact-title">Let's work<br>together</h2>
+          <p class="contact-lead">
+            Freelance projects, internships, or just a coffee chat in Surabaya. Pick whichever way suits you.
+          </p>
+          <div class="email-box" data-email-box hidden>
+            <span class="email-address" data-email-text></span>
+            <button class="btn btn-primary btn-sm" type="button" data-copy-email>Copy email</button>
+            <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
+          </div>
+        </div>
+        <ul class="contact-links" data-contact-links></ul>
       </div>
     </section>
 
   </main>
 
   <footer class="site-footer">
-    © 2026 Mazen Ibrahim. All Rights Reserved.
+    <p>© <span data-year>2026</span> Mazen Ibrahim · Surabaya</p>
+    <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </footer>
 
-  <script>
-    (() => {
-      const root = document.querySelector('.scroll-background');
-      const canvas = root.querySelector('canvas');
-      const ctx = canvas.getContext('2d', { alpha: false });
-
-      // Frames come from 60fps.mp4 played in reverse, so the page opens facing
-      // forward. They are picked by how much moves between them: dense through
-      // the head turn, sparse where the clip holds still, so frame steps match
-      // scroll steps. Portrait screens get a narrower crop with fewer frames.
-      const SETS = {
-        landscape: { dir: 'assets/bg/d/', count: 180, width: 1600, height: 900 },
-        portrait: { dir: 'assets/bg/m/', count: 100, width: 720, height: 900 },
-      };
-      const portraitQuery = matchMedia('(orientation: portrait)');
-      const saveData = navigator.connection && navigator.connection.saveData;
-      const MAX_PARALLEL = 4;
-
-      let set = null;
-      let frames = [];
-      let generation = 0;
-      let started = false;
-      let drawn = -1;
-      let current = 0;
-      let target = 0;
-      let maxScroll = 1;
-      let rafId = 0;
-      let lastTime = 0;
-
-      // Coarse to fine: the whole scroll range is covered after a handful of
-      // requests, and the frames in between fill in afterwards.
-      function loadOrder(count) {
-        const order = [0, count - 1];
-        const seen = new Uint8Array(count);
-        seen[0] = seen[count - 1] = 1;
-        for (let step = 32; step >= (saveData ? 4 : 1); step >>= 1) {
-          for (let i = 0; i < count; i += step) {
-            if (!seen[i]) { seen[i] = 1; order.push(i); }
-          }
-        }
-        return order;
-      }
-
-      function load() {
-        const gen = generation;
-        const { dir, count } = set;
-        const queue = loadOrder(count);
-        let active = 0;
-        const pump = () => {
-          while (gen === generation && active < MAX_PARALLEL && queue.length) {
-            const i = queue.shift();
-            const img = new Image();
-            let settled = false;
-            const done = (ok) => {
-              if (settled) return;
-              settled = true;
-              active--;
-              if (ok && gen === generation && img.naturalWidth) {
-                frames[i] = img;
-                draw();
-                if (i === 0) root.classList.add('ready');
-              }
-              pump();
-            };
-            // Use the frame once it has loaded; decode() only warms it up first
-            // where it works, since some Safari versions reject it at random.
-            img.onload = () => {
-              if (img.decode) img.decode().then(() => done(true), () => done(true));
-              else done(true);
-            };
-            img.onerror = () => done(false);
-            active++;
-            img.src = dir + String(i).padStart(3, '0') + '.webp';
-          }
-        };
-        pump();
-      }
-
-      function nearestLoaded(i) {
-        for (let d = 0; d < set.count; d++) {
-          if (frames[i - d]) return i - d;
-          if (frames[i + d]) return i + d;
-        }
-        return -1;
-      }
-
-      function draw() {
-        const i = nearestLoaded(Math.round(current));
-        if (i < 0 || i === drawn) return;
-        ctx.drawImage(frames[i], 0, 0, set.width, set.height);
-        drawn = i;
-      }
-
-      // Ease toward the scroll position so wheel steps and flicks glide
-      // instead of jumping several frames at once.
-      function tick(now) {
-        const dt = lastTime ? Math.min(64, now - lastTime) : 16.7;
-        lastTime = now;
-        current += (target - current) * (1 - Math.pow(0.8, dt / 16.7));
-        if (Math.abs(target - current) < 0.02) current = target;
-        draw();
-        rafId = current === target ? 0 : requestAnimationFrame(tick);
-      }
-
-      function update() {
-        const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-        target = progress * (set.count - 1);
-        root.classList.toggle('scrolled', window.scrollY > 1);
-        if (!rafId) {
-          lastTime = 0;
-          rafId = requestAnimationFrame(tick);
-        }
-      }
-
-      function measure() {
-        maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        update();
-      }
-
-      function chooseSet() {
-        const next = SETS[portraitQuery.matches ? 'portrait' : 'landscape'];
-        if (next === set) return;
-        const progress = set ? current / (set.count - 1) : 0;
-        set = next;
-        generation++;
-        frames = new Array(set.count);
-        drawn = -1;
-        canvas.width = set.width;
-        canvas.height = set.height;
-        root.classList.remove('ready');
-        measure();
-        current = progress * (set.count - 1);
-        if (started) load();
-      }
-
-      chooseSet();
-      current = target;
-
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', measure);
-      window.addEventListener('pageshow', measure);
-      if (portraitQuery.addEventListener) portraitQuery.addEventListener('change', chooseSet);
-      else portraitQuery.addListener(chooseSet);
-      if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
-      else window.addEventListener('load', measure);
-
-      // Start the frames once the page and its HD poster have loaded.
-      const start = () => { started = true; load(); };
-      if (document.readyState === 'complete') start();
-      else window.addEventListener('load', start, { once: true });
-    })();
-  </script>
+  <noscript>
+    <style>.nav-toggle { display: none; }</style>
+  </noscript>
 </body>
 
 </html>
